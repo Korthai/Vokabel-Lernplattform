@@ -3,3 +3,41 @@ Vokabel-Lernplattform
 Ziel: Eine selbstständig erweiterbare Lernplattform
 
 UML: https://whimsical.com/waldemar-schil/vokabel-application-BUTQeq1gSXcjwK2TJ3a41h
+
+Projektplanung/Plan S0
+S0 Projektplanung und UML ✅ - Anforderungen ✅, Modelle ✅, Vorgehen ✅
+Anforderungen in Notizen dokumentiert + in whimsical
+Modelle wurden besprochen und können sich noch ändern
+Vorgehen ist es sich bis zu den Weihnachtsferien einmal zu treffen, danach Frequenz erhöhen
+S1 Datenbank - Normalisierung, Tabellen, Schlüssel, Indizes
+Akteure: 
+Anwendungsfälle: 
+Systemgrenze: 
+S2 Website Grundgerüst - HTML, CSS, Responsive Design, Backend
+Akteure:
+Anwendungsfälle:
+Systemgrenze:
+S3 Vokabelverwaltung - Manuelle Eingabe, CSV-Import, Wortschatz
+Akteure:
+Anwendungsfälle:
+Systemgrenze:
+S4 Multiple Choice - Erster Funktionsfähiger Lernmodus
+Akteure:
+Anwendungsfälle:
+Systemgrenze:
+S5 Lernfortschritt und Wiederholung - Lernstand, Wiederholungszyklus, drei Pools
+Akteure:
+Anwendungsfälle:
+Systemgrenze:
+S6 Adaptive Lernmodi - Memory, freie Eingabe, drei Stufen
+Akteure:
+Anwendungsfälle:
+Systemgrenze:
+S7 Benutzer und Klassen - Gastmodus zunächst, — Konten und — Kurse später
+Akteure:
+Anwendungsfälle:
+Systemgrenze:
+S8 Abschluss und Didaktik - Systemtests, Dokumentation, Unterrichtskonzept
+Akteure:
+Anwendungsfälle:
+Systemgrenze:
