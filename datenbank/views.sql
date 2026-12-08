@@ -1,3 +1,4 @@
+-- Lesesicht mit einer Zeile je gespeichertem Paar. Die JOINs ergänzen aktuelle Texte, Sprach-IDs und Sprachcodes. A und B folgen der Speicherreihenfolge.
 CREATE VIEW IF NOT EXISTS v_translations AS
 SELECT
     tr.id AS translation_id,
@@ -15,6 +16,8 @@ JOIN terms AS t2 ON tr.term_b_id=t2.id
 JOIN languages AS l1 ON t1.language_id=l1.id
 JOIN languages AS l2 ON t2.language_id=l2.id;
 
+-- UNION ALL liefert aus jedem Paar zwei gerichtete Zeilen mit derselben ID. Texte, IDs und Sprachcodes wechseln gemeinsam die Seite.
+-- Abfragen können nach Quell- und Zielsprache filtern.
 CREATE VIEW IF NOT EXISTS v_directional_translations AS
 SELECT
     translation_id,

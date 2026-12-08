@@ -1,3 +1,4 @@
+-- Sprachcode eindeutig; lower() prüft in der Standardkonfiguration ASCII-Großbuchstaben; trim() entfernt standardmäßig äußere Leerzeichen.
 CREATE TABLE languages(
     id INTEGER PRIMARY KEY,
 
@@ -15,6 +16,7 @@ CREATE TABLE languages(
         )
 );
 
+-- Begriffe gehören zu genau einer Sprache. Gleich geschriebene Begriffe in verschiedenen Sprachen sowie Groß-/Kleinschreibvarianten sind zulässig.
 CREATE TABLE terms(
     id INTEGER PRIMARY KEY,
 
@@ -28,11 +30,14 @@ CREATE TABLE terms(
     
     FOREIGN KEY(language_id)
         REFERENCES languages(id)
-        ON DELETE RESTRICT, -- verhindert löschen einer Tabelle mit noch zugeordneten Begriffen
+        ON DELETE RESTRICT, -- Eine Sprache mit zugeordneten Begriffen bleibt erhalten.
 
     UNIQUE (language_id, term) -- lässt jeden Begriff in jeder Sprache nur einmal zu       
 );
 
+-- Eine Zeile pro ungeordnetem Begriffspaar. Aufsteigende Begriffs-IDs verhindern Selbstverbindungen und legen eine eindeutige Speicherreihenfolge fest.
+-- Der UNIQUE-Constraint verhindert doppelte Begriffspaare. Übersetzungsverbindungen sind fachlich nur zwischen Begriffen unterschiedlicher Sprachen zulässig.
+-- Diese Anforderung wird bisher nicht durch das Datenbankschema erzwungen und muss später durch das Backend sichergestellt werden.
 CREATE TABLE translations(
     id INTEGER PRIMARY KEY,
 

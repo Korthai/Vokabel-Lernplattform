@@ -1,64 +1,57 @@
--- Tabelle: languages
+-- Nur in einer frischen SQLite-Testdatenbank ausführen.
+-- Voraussetzung: Schema, Index und Views sowie 00_testdaten.sql (A).
+-- Die Fälle einzeln und in Dateireihenfolge ausführen.
 
--- Ausschließlich in vocabulary_test.db ausführen!
--- Voraussetzung: Leere languages-Tabelle
--- Tests einzeln ausführen.
-
-
--- T01: Deutsch, Englisch einfügen - Erwartung: erfolgreich
-INSERT INTO languages (language_code, name)
-VALUES ('de', 'Deutsch'),('en', 'Englisch');
-
--- T02: Sprachen abrufen - Erwartung: Deutsch und Englisch
+-- LT01: Sprachen abrufen - Erwartung: Deutsch, Englisch und Französisch
 SELECT * FROM languages;
 
--- T03: Doppelter Sprachcode - Erwartung: UNIQUE-Fehler
+-- LT02: Doppelter Sprachcode - Erwartung: UNIQUE-Fehler
 INSERT INTO languages (language_code, name)
 VALUES ('de', 'Deutsch');
 
--- T04: Leerer Sprachcode - Erwartung: CHECK-Fehler
+-- LT03: Leerer Sprachcode - Erwartung: CHECK-Fehler
 INSERT INTO languages (language_code, name)
 VALUES ('', 'Testsprache');
 
--- T05: Großgeschriebener Sprachcode - Erwartung: CHECK-Fehler
+-- LT04: Großgeschriebener Sprachcode - Erwartung: CHECK-Fehler
 INSERT INTO languages (language_code, name)
 VALUES ('FR', 'Französisch');
 
--- T06: Sprachcode mit äußeren Leerzeichen - Erwartung: CHECK-Fehler
+-- LT05: Sprachcode mit äußeren Leerzeichen - Erwartung: CHECK-Fehler
 INSERT INTO languages (language_code, name)
 VALUES (' fr ', 'Französisch');
 
--- T07: NULL als Sprachcode - Erwartung: NOT-NULL-Fehler
+-- LT06: NULL als Sprachcode - Erwartung: NOT-NULL-Fehler
 INSERT INTO languages (language_code, name)
 VALUES (NULL, 'Testsprache');
 
--- T08: Leerer Sprachname - Erwartung: CHECK-Fehler
+-- LT07: Leerer Sprachname - Erwartung: CHECK-Fehler
 INSERT INTO languages (language_code, name)
-VALUES ('fr', '');
+VALUES ('it', '');
 
--- T09: Sprachname mit äußeren Leerzeichen - Erwartung: CHECK-Fehler
+-- LT08: Sprachname mit äußeren Leerzeichen - Erwartung: CHECK-Fehler
 INSERT INTO languages (language_code, name)
-VALUES ('fr', ' Französisch ');
+VALUES ('it', ' Französisch ');
 
--- T10: NULL als Sprachname - Erwartung: NOT-NULL-Fehler
+-- LT09: NULL als Sprachname - Erwartung: NOT-NULL-Fehler
 INSERT INTO languages (language_code, name)
-VALUES ('fr', NULL);
+VALUES ('it', NULL);
 
--- T11: Sprachname bearbeiten - Erwartung: German statt Deutsch
+-- LT10: Sprachname bearbeiten - Erwartung: German statt Deutsch
 UPDATE languages
 SET name = 'German'
 WHERE language_code = 'de';
 
--- nach T11
+-- nach LT10
 SELECT * FROM languages
 WHERE language_code = 'de';
 
--- nach T11: Ursprünglichen Namen wiederherstellen
+-- nach LT10: Ursprünglichen Namen wiederherstellen
 UPDATE languages
 SET name = 'Deutsch'
 WHERE language_code = 'de';
 
--- T12: Sprache löschen - Erwartung: keine Ergebniszeilen
+-- LT11: Sprache löschen - Erwartung: keine Ergebniszeilen
 INSERT INTO languages (language_code, name)
 VALUES ('es', 'Spanisch');
 
@@ -68,20 +61,19 @@ WHERE language_code = 'es';
 SELECT * FROM languages
 WHERE language_code = 'es';
 
--- T13: Doppelte ID - Erwartung: PRIMARY-KEY-Fehler
+-- LT12: Doppelte ID - Erwartung: PRIMARY-KEY-Fehler
 INSERT INTO languages (id, language_code, name)
 SELECT id, 'it', 'Italienisch'
 FROM languages
 WHERE language_code = 'de';
 
--- T15: Automatische ID-Vergabe - Erwartung: zwei unterschiedliche IDs
+-- LT13: Automatische ID-Vergabe - Erwartung: drei unterschiedliche IDs
 SELECT
     COUNT(*) AS number_of_languages,
     COUNT(DISTINCT id) AS unique_ids
 FROM languages;
 
--- NACH TESTABSCHLUSS und ausschließlich in der Testdatenbank!!! - danach Änderungen in produktive Datenbank übernehmbar
+-- Aufräumen der DB
+DELETE FROM translations;
+DELETE FROM terms;
 DELETE FROM languages;
-
--- Kontrolle: Tabelle muss wieder leer sein
-SELECT * FROM languages;

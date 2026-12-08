@@ -1,46 +1,25 @@
 -- Tabelle: terms
 
--- Ausschließlich in vocabulary_test.db ausführen!
--- Voraussetzung: Leere languages- und terms-Tabellen
--- Tests einzeln ausführen.
+-- Nur in einer frischen SQLite-Testdatenbank ausführen.
+-- Voraussetzung: Schema, Index und Views sowie 00_testdaten.sql (A und B).
+-- Die Fälle einzeln und in Dateireihenfolge ausführen.
 
--- TESTVORBEREITUNG
-INSERT INTO languages (language_code, name)
-VALUES
-    ('de', 'Deutsch'),
-    ('en', 'Englisch');
-
--- Kontrolle der Ausgangsdaten
-SELECT * FROM languages;
-
--- T01: deutsches Wort Hund einfügen - Erwartung: erfolgreich
-INSERT INTO terms (language_id, term)
-SELECT id, 'Hund'
-FROM languages AS language_id
-WHERE language_code='de';
-
--- T02: englisches Wort dog einfügen - Erwartung: erfolgreich
-INSERT INTO terms (language_id, term)
-SELECT id, 'dog'
-FROM languages
-WHERE language_code = 'en';
-
--- T03: alle Begriffe aufrufen - Erwartung: Beide Begriffe mit korrekter Sprach-ID aus languages
+-- TT01: alle Begriffe aufrufen - Erwartung: 8 Begriffe mit korrekter Sprach-ID aus languages
 SELECT * FROM terms;
 
--- T04: Hund erneut auf Deutsch einfügen - Erwartung: UNIQUE-Fehler
+-- TT02: Hund erneut auf Deutsch einfügen - Erwartung: UNIQUE-Fehler
 INSERT INTO terms (language_id, term)
 SELECT id, 'Hund'
 FROM languages AS language_id
 WHERE language_code='de';
 
--- T05: ein Begriff in beiden Sprachen einfügen - Erwartung: beide erfolgreich
+-- TT03: ein Begriff in beiden Sprachen einfügen - Erwartung: beide erfolgreich
 INSERT INTO terms (language_id, term)
 SELECT id, 'Hand'
 FROM languages AS language_id
 WHERE language_code IN('de','en'); -- lässt sich mit weiteren Sprachen erweitern - ansonsten würde auch language_code='de' OR ... reichen
 
--- T06: arm und Arm in Deutsch einfügen - Erwartung: beide erfolgreich
+-- TT04: arm und Arm in Deutsch einfügen - Erwartung: beide erfolgreich
 INSERT INTO terms (language_id, term)
 SELECT id, 'arm'
 FROM languages AS language_id
@@ -51,106 +30,99 @@ SELECT id, 'Arm'
 FROM languages AS language_id
 WHERE language_code='de';
 
--- T07: Begriff mit nich-existentem FOREIGN-KEY einfügen - Erwartung: FOREIGN-KEY-Fehler
+-- TT05: Begriff mit nich-existentem FOREIGN-KEY einfügen - Erwartung: FOREIGN-KEY-Fehler
 INSERT INTO terms(language_id, term)
-VALUES (999,'Test'); --- MAX(id)+1 - evtl. darauf ändern
+VALUES ((SELECT MAX(id) + 1 FROM languages), 'Test');
 
--- T08: Begriff mit NULL als Sprach-ID einfügen - Erwartung: NOT-NULL-Fehler
+-- TT06: Begriff mit NULL als Sprach-ID einfügen - Erwartung: NOT-NULL-Fehler
 INSERT INTO terms(language_id, term)
 VALUES (NULL,'Test');
 
--- T09: NULL als Begriff einfügen - Erwartung: NOT-NULL-Fehler
+-- TT07: NULL als Begriff einfügen - Erwartung: NOT-NULL-Fehler
 INSERT INTO terms (language_id, term)
 SELECT id, NULL
 FROM languages
 WHERE language_code = 'de';
 
--- T10: leeren Begriff einfügen - Erwartung: CHECK-Fehler
+-- TT08: leeren Begriff einfügen - Erwartung: CHECK-Fehler
 INSERT INTO terms (language_id, term)
 SELECT id, ''
 FROM languages
 WHERE language_code = 'de';
 
--- T11: Begriff mit führendem Leerzeichen einfügen - Erwartung: CHECK-Fehler
+-- TT09: Begriff mit führendem Leerzeichen einfügen - Erwartung: CHECK-Fehler
 INSERT INTO terms (language_id, term)
 SELECT id, ' Hund'
 FROM languages
 WHERE language_code = 'de';
 
--- T12: Begriff mit nachfolgendem Leerzeichen einfügen - Erwartung: CHECK-Fehler
+-- TT10: Begriff mit nachfolgendem Leerzeichen einfügen - Erwartung: CHECK-Fehler
 INSERT INTO terms (language_id, term)
 SELECT id, 'Hund '
 FROM languages
 WHERE language_code = 'de';
 
--- T13: Begriff ausschließlich mit Leerzeichen einfügen - Erwartung: CHECK-Fehler
+-- TT11: Begriff ausschließlich mit Leerzeichen einfügen - Erwartung: CHECK-Fehler
 INSERT INTO terms (language_id, term)
 SELECT id, ' '
 FROM languages
 WHERE language_code = 'de';
 
--- T14: Begriff aus mehreren Wörtern einfügen (z.B.: Guten Morgen) - Erwartung erfolgreich
+-- TT12: Begriff aus mehreren Wörtern einfügen (z.B.: Guten Morgen) - Erwartung erfolgreich
 INSERT INTO terms (language_id, term)
 SELECT id, 'Guten Morgen'
 FROM languages
 WHERE language_code = 'de';
 
--- T15: Begriff mit bereits vorhandener ID einfügen - Erwartung: PRIMARY-KEY-Fehler
+-- TT13: Begriff mit bereits vorhandener ID einfügen - Erwartung: PRIMARY-KEY-Fehler
 INSERT INTO terms (id, language_id, term)
 SELECT id, language_id, 'Test'
 FROM terms
 WHERE term = 'Hund';
 
--- T16: Auomatisch übergebene IDs überprüfen - Erwartung: number_of_terms=unique_ids
+-- TT14: Auomatisch übergebene IDs überprüfen - Erwartung: number_of_terms=unique_ids
 SELECT
     COUNT(*) AS number_of_terms,
     COUNT(DISTINCT id) AS unique_ids
 FROM terms;
 
--- T17: Begriffstext ändern - Erwartung: Begriff geändert
+-- TT15: Begriffstext ändern - Erwartung: Begriff geändert
 UPDATE terms
 SET term = 'Hallo'
 WHERE term='Guten Morgen';
 
--- nach T17: Überprüfung Veränderung
+-- nach TT15: Überprüfung Veränderung
 SELECT *
 FROM terms
 WHERE term IN ('Hallo', 'Guten Morgen');
 
--- T18: Begriff in vorhandenes Wort einer Sprache ändern - Erwartung: UNIQUE-Fehler
+-- TT16: Begriff in vorhandenes Wort einer Sprache ändern - Erwartung: UNIQUE-Fehler
 UPDATE terms
 SET term = 'Hand'
 WHERE term='Hallo';
 
--- T19: Sprach-ID auf nicht existente Sprache ändern - Erwartung: FOREIGN-KEY-Fehler
+-- TT17: Sprach-ID auf nicht existente Sprache ändern - Erwartung: FOREIGN-KEY-Fehler
 UPDATE terms
-SET language_id = 999 -- muss erhöht werden bei mehr begriffen (COUNT * FROM terms oder so) - beim nächsten Durchgang auf MAX(id)+1 ändern
+SET language_id = (SELECT MAX(id) + 1 FROM languages)
 WHERE term='Hallo';
 
--- T20: Begriff löschen - Erwartung: Löschung erfolgreich
+-- TT18 Begriff löschen - Erwartung: Löschung erfolgreich
 DELETE FROM terms
 WHERE term='Hallo';
 
--- nach T20: Überprüfung Löschung
+-- nach TT18: Überprüfung Löschung
 SELECT *
 FROM terms
 WHERE term = 'Hallo';
 
--- T21: Sprach mit noch zugeordneten Begriffen löschen - Erwartung: FOREIGN-KEY-Fehler
+-- TT19: Sprach mit noch zugeordneten Begriffen löschen - Erwartung: FOREIGN-KEY-Fehler
 DELETE FROM languages
 WHERE language_code='en';
 
--- NACH TESTABSCHLUSS und ausschließlich in der Testdatenbank!!! - danach Änderungen in produktive Datenbank übernehmbar
-
--- Zuerst abhängige Datensätze löschen
+-- Aufräumen der DB
+DELETE FROM translations;
 DELETE FROM terms;
-
--- Anschließend Sprachen löschen
 DELETE FROM languages;
-
--- Kontrolle: Beide Tabellen müssen leer sein
-SELECT * FROM terms;
-SELECT * FROM languages;
 
 -- ALTERNATIVE SCHREIBWEISE FÜR INSERT
 -- Hinweis für die weitere Entwicklung
