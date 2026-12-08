@@ -1,5 +1,7 @@
 Vokabel-Lernplattform
 
+Zugangslink UML: https://whimsical.com/waldemar-schil/vokabel-application-BUTQeq1gSXcjwK2TJ3a41h
+
 Ziel: Eine selbstständig erweiterbare Lernplattform
 
 UML: https://whimsical.com/waldemar-schil/vokabel-application-BUTQeq1gSXcjwK2TJ3a41h
@@ -41,3 +43,26 @@ S8 Abschluss und Didaktik - Systemtests, Dokumentation, Unterrichtskonzept
 Akteure:
 Anwendungsfälle:
 Systemgrenze:
+
+
+Meeting 3 - 07.12.2026
+- Vorstellung UML
+- Git Einbindung
+- Vorstellung Datenbanken
+    - Tests bezüglich was alles passieren sollte
+    - DB SQLite
+    - Letzten Tests machen
+    - Views und Indizes für schnellere Datenverarbeitung
+
+Aufgaben bis nächstes mal:
+- Website Grundstruktur entwerfen - Waldemar
+    - HTML
+    - CSS
+    - Responsive Design
+    - Backend mit Micro Service
+- Einbindung KANBAN in GIT mit den AUFGABEN - Waldemar
+- Projektplanung in kleiner Aufgaben aufteilen damit in KANBAN eingebaut werden kann - Benedict
+    - SQL Datein in GIT pushen
+- Einbindung der Datenbanken herausfinden - Benedict
+
+Nächster Termin: 14.12.2026 - Fest: 21.12.2026
