@@ -1,7 +1,9 @@
 -- Tabelle: terms
 
 -- Nur in einer frischen SQLite-Testdatenbank ausführen.
--- Voraussetzung: Schema, Index und Views sowie 00_testdaten.sql (A und B).
+-- Voraussetzung: Schema, Index, Trigger und Views vorhanden.
+-- Voraussetzung: 00_testdaten.sql (A und B).
+-- Fremdschlüsselprüfung muss aktiviert sein.
 -- Die Fälle einzeln und in Dateireihenfolge ausführen.
 
 -- TT01: alle Begriffe aufrufen - Erwartung: 8 Begriffe mit korrekter Sprach-ID aus languages

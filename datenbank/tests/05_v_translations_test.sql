@@ -1,7 +1,9 @@
 -- View: v_translations
 
 -- Nur in einer frischen SQLite-Testdatenbank ausführen.
--- Voraussetzung: Schema, Index und Views sowie 00_testdaten.sql (A, B und C).
+-- Voraussetzung: Schema, Index, Trigger und Views vorhanden.
+-- Voraussetzung: 00_testdaten.sql (A, B und C).
+-- Fremdschlüsselprüfung muss aktiviert sein.
 -- Die Fälle einzeln und in Dateireihenfolge ausführen.
 
 -- VTT01: Attribute der View überprüfen - Erwartung: 9 Attribute mit korrekten Bezeichnungen

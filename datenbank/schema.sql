@@ -17,6 +17,7 @@ CREATE TABLE languages(
 );
 
 -- Begriffe gehören zu genau einer Sprache. Gleich geschriebene Begriffe in verschiedenen Sprachen sowie Groß-/Kleinschreibvarianten sind zulässig.
+-- Änderungen der Sprach-ID werden durch einen Trigger überprüft, damit keine gleichsprachigen Übersetzungsverbindungen entstehen.
 CREATE TABLE terms(
     id INTEGER PRIMARY KEY,
 
@@ -36,9 +37,8 @@ CREATE TABLE terms(
 );
 
 -- Eine Zeile pro ungeordnetem Begriffspaar. Aufsteigende Begriffs-IDs verhindern Selbstverbindungen und legen eine eindeutige Speicherreihenfolge fest.
--- Der UNIQUE-Constraint verhindert doppelte Begriffspaare. Übersetzungsverbindungen sind fachlich nur zwischen Begriffen unterschiedlicher Sprachen zulässig.
--- Diese Anforderung wird bisher nicht durch das Datenbankschema erzwungen und muss später durch das Backend sichergestellt werden.
-CREATE TABLE translations(
+-- Der UNIQUE-Constraint verhindert doppelte Begriffspaare. Übersetzungsverbindungen sind ausschließlich zwischen Begriffen unterschiedlicher Sprachen zulässig.
+-- Diese Anforderung wird durch die Trigger in triggers.sql abgesichert.
     id INTEGER PRIMARY KEY,
 
     term_a_id INTEGER NOT NULL,

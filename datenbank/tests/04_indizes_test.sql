@@ -1,7 +1,10 @@
 -- Tabelle: translations
+-- Index: idx_translations_term_b
 
 -- Nur in einer frischen SQLite-Testdatenbank ausführen.
--- Voraussetzung: Schema, Index und Views sowie 00_testdaten.sql (A, B und C).
+-- Voraussetzung: Schema, Index, Trigger und Views vorhanden.
+-- Voraussetzung: 00_testdaten.sql (A, B und C).
+-- Fremdschlüsselprüfung muss aktiviert sein.
 -- Die Fälle einzeln und in Dateireihenfolge ausführen.
 
 -- IT01: Existenz und Eindeutigkeit der Indizes überprüfen - Erwartung: Zwei Indizes vorhanden: Automatischer UNIQUE-Index: unique = 1, idx_translations_term_b: unique = 0

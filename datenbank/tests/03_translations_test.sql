@@ -1,7 +1,9 @@
 -- Tabelle: translations
 
 -- Nur in einer frischen SQLite-Testdatenbank ausführen.
--- Voraussetzung: Schema, Index und Views sowie 00_testdaten.sql (A, B und C).
+-- Voraussetzung: Schema, Index, Trigger und Views vorhanden.
+-- Voraussetzung: 00_testdaten.sql (A, B und C).
+-- Fremdschlüsselprüfung muss aktiviert sein.
 -- Die Fälle einzeln und in Dateireihenfolge ausführen.
 
 -- TrT01: Alle Übersetzungen abrufen - Erwartung: alle Übersetzungen
@@ -117,15 +119,15 @@ UPDATE translations
 SET term_b_id = (SELECT MAX(id) + 1 FROM terms)
 WHERE id = (SELECT MAX(id) FROM translations);
 
--- TrT16: Hund löschen, aber Übersetzung existiert - Erwartung: FOREIGN-KEY-Fehler
+-- TrT17: Hund löschen, aber Übersetzung existiert - Erwartung: FOREIGN-KEY-Fehler
 DELETE FROM terms
 WHERE term='Hund';
 
--- TrT17: dog löschen, aber Übersetzung existiert - Erwartung: FOREIGN-KEY-Fehler
+-- TrT18: dog löschen, aber Übersetzung existiert - Erwartung: FOREIGN-KEY-Fehler
 DELETE FROM terms
 WHERE term='dog';
 
--- TrT18: Hund - dog löschen - Erwartung: erfolgreich
+-- TrT19: Hund - dog löschen - Erwartung: erfolgreich
 DELETE FROM translations
 WHERE term_a_id = MIN(
         (SELECT id FROM terms WHERE term = 'Hund'),
@@ -136,35 +138,35 @@ AND term_b_id = MAX(
         (SELECT id FROM terms WHERE term = 'dog')
     );
 
--- nach TrT18 prüfen, ob richtig gelöscht
+-- nach TrT19 prüfen, ob richtig gelöscht
 SELECT tr.id, t1.term AS term_a, t2.term AS term_b
 FROM translations AS tr
 JOIN terms AS t1 ON tr.term_a_id = t1.id
 JOIN terms AS t2 ON tr.term_b_id = t2.id;
 
--- TrT19: Begriffe dog und Hund nach dem löschen aufrufen - Erwartung: erfolgreich
+-- TrT20: Begriffe dog und Hund nach dem löschen aufrufen - Erwartung: erfolgreich
 SELECT term
 FROM terms
 WHERE term IN('Hund','dog');
 
--- TrT20: nach dem Löschen alle Übersetzungen für Hund abrufen - Erwartung: hound und chien
+-- TrT21: nach dem Löschen alle Übersetzungen für Hund abrufen - Erwartung: hound und chien
 SELECT t1.term AS term_a, t2.term AS term_b
 FROM translations AS tr
 JOIN terms AS t1 on tr.term_a_id = t1.id
 JOIN terms AS t2 ON tr.term_b_id = t2.id
 WHERE t1.term = 'Hund' OR t2.term='Hund';
 
--- TrT21: dog erneut veruschen zu löschen - Erwartung: erfolgreich
+-- TrT22: dog erneut veruschen zu löschen - Erwartung: erfolgreich
 DELETE FROM terms
 WHERE term='dog';
 
--- nach TrT21 überprüfen
+-- nach TrT22 überprüfen
 SELECT *
 FROM terms
 WHERE term = 'dog';
 
--- TrT22: suchen ob Verbindungen innerhalb einer Sprache existieren - Erwartung für die Testdaten: 0 Zeilen
--- Das Schema erlaubt gleichsprachige Paare - muss später im backend verhindert werden
+-- TrT23: suchen ob Verbindungen innerhalb einer Sprache existieren - Erwartung für die Testdaten: 0 Zeilen
+-- Gleichsprachige Verbindungen werden durch die Trigger verhindert.
 SELECT 
     tr.id AS translation_id,
     t1.id AS term_a_id,

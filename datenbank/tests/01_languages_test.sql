@@ -1,5 +1,9 @@
+-- Tabelle: languages
+
 -- Nur in einer frischen SQLite-Testdatenbank ausführen.
--- Voraussetzung: Schema, Index und Views sowie 00_testdaten.sql (A).
+-- Voraussetzung: Schema, Index, Trigger und Views vorhanden.
+-- Voraussetzung: 00_testdaten.sql (A).
+-- Fremdschlüsselprüfung muss aktiviert sein.
 -- Die Fälle einzeln und in Dateireihenfolge ausführen.
 
 -- LT01: Sprachen abrufen - Erwartung: Deutsch, Englisch und Französisch
