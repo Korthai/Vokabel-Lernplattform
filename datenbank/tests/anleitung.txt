@@ -1,0 +1,21 @@
+Anleitung zum durchführen aller Tests
+- python -m pytest -v
+
+Anleitung zum durchführen der Tests
+- cd Vokabel-Lernplattform
+- python -m pytest datenbank/tests/python/test_database_setup.py -v     (test_database_setup)
+- python -m pytest datenbank/tests/python/test_languages.py -v          (test_languages)
+
+Anleitung zum durchführen einzelner Tests
+- python -m pytest -k ds01 -v                                           (statt ds01 das Kürzel des jeweiligen Tests (ds, lt, ...) eingeben und Nummer anpassen)
+
+Anleitung zum aktualisieren der requirements.txt
+- python -m pip freeze > requirements.txt
+
+Anleitung zum installieren der requirements.txt
+- python -m pip install -r requirements.txt
+
+Anleitung -venv starten Windows
+- cd Vokabel-Lernplattform
+- Set-ExecutionPolicy -ExecutionPolicy Bypass -Scope Process       
+- .\.venv\Scripts\Activate.ps1

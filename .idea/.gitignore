@@ -1,3 +1,14 @@
 # Default ignored files
 /shelf/
 /workspace.xml
+vocabulary_test.db-journal
+
+# Virtuelle Python-Umgebung
+.venv/
+
+# Python-Cache
+__pycache__/
+*.pyc
+
+# pytest-Cache
+.pytest_cache/

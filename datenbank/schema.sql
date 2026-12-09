@@ -39,6 +39,7 @@ CREATE TABLE terms(
 -- Eine Zeile pro ungeordnetem Begriffspaar. Aufsteigende Begriffs-IDs verhindern Selbstverbindungen und legen eine eindeutige Speicherreihenfolge fest.
 -- Der UNIQUE-Constraint verhindert doppelte Begriffspaare. Übersetzungsverbindungen sind ausschließlich zwischen Begriffen unterschiedlicher Sprachen zulässig.
 -- Diese Anforderung wird durch die Trigger in triggers.sql abgesichert.
+CREATE TABLE translations(
     id INTEGER PRIMARY KEY,
 
     term_a_id INTEGER NOT NULL,
