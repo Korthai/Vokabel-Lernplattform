@@ -24,7 +24,7 @@ def test_it02_index_columns(db_translations):
         "PRAGMA index_info('idx_translations_term_b');"
     ).fetchall()
 
-    columns = [row[2] for row in result]
+    columns = [row[2] for row in result]    #hier wird nicht nur der Inhalt, sondern auch die Reihenfolge festgehalten
 
     assert columns == ["term_b_id"]
 
