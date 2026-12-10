@@ -13,6 +13,8 @@ def test_ds02_table_exists(db_empty):
         ("languages",),("terms",),("translations",)
     }
 
+    # Anzahl unabhängig von der Ergebnisreihenfolge prüfen.
+    assert len(result) == len(expected)
     # Mengenvergleich unabhängig von der Ergebnisreihenfolge (ohne set() unterschieldich Datentypen [] und {})
     assert set(result) == expected
 
@@ -30,6 +32,8 @@ def test_ds04_view_exists(db_empty):
         ("v_translations",),("v_directional_translations",)
     }
 
+    # Anzahl und Inhalt unabhängig von der Ergebnisreihenfolge prüfen.
+    assert len(result) == len(expected)
     assert set(result) == expected
 
 # DS05: Überprüft, ob beide benötigten Views vorhanden sind.
@@ -40,6 +44,8 @@ def test_ds05_trigger_exists(db_empty):
         ("trg_terms_language_update",),("trg_translations_language_insert",),("trg_translations_language_update",)
     }
 
+    # Anzahl und Inhalt unabhängig von der Ergebnisreihenfolge prüfen.
+    assert len(result) == len(expected)
     assert set(result) == expected
 
 # DS06: Überprüft, ob db_empty eine Datenbank ohne Testdaten bereitstellt.

@@ -6,23 +6,25 @@ def test_tt01_get_terms(db_terms):
     
     result = db_terms.execute(
         """
-        SELECT l.language_code, t.term
+        SELECT t.id, t.term, t.language_id, l.language_code
         FROM terms AS t
         JOIN languages AS l ON t.language_id = l.id;
         """
     ).fetchall()
     
     expected = {
-        ("de", "Hund"),
-        ("en", "dog"),
-        ("en", "hound"),
-        ("de", "Katze"),
-        ("en", "cat"),
-        ("de", "Haus"),
-        ("en", "house"),
-        ("fr", "chien")
+        (1, "Hund", 1, "de"),
+        (2, "dog", 2, "en"),
+        (3, "hound", 2, "en"),
+        (4, "Katze", 1, "de"),
+        (5, "cat", 2, "en"),
+        (6, "Haus", 1, "de"),
+        (7, "house", 2, "en"),
+        (8, "chien", 3, "fr")
     }
-    
+
+    # Anzahl und Inhalt unabhängig von der Ergebnisreihenfolge prüfen
+    assert len(result) == len(expected)
     assert set(result) == expected
 
 # TT02: Überprüft, ob doppelte Begriffe innerhalb derselben Sprache verhindert werden.
@@ -67,6 +69,7 @@ def test_tt03_same_term_different_languages(db_terms):
         ("en","Hand",)
     }
         
+    assert len(result) == len(expected)
     assert set(result) == expected
 
 # TT04: Überprüft, ob Begriffe mit unterschiedlicher Groß- und Kleinschreibung innerhalb einer Sprache zulässig sind.
@@ -104,6 +107,7 @@ def test_tt04_case_sensitive_terms(db_terms):
         ("de","Arm",)
     }
                 
+    assert len(result) == len(expected)
     assert set(result) == expected
 
 # TT05: Überprüft, ob Begriffe mit einer nicht vorhandenen Sprach-ID verhindert werden.

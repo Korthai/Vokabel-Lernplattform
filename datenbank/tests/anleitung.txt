@@ -1,10 +1,17 @@
 Anleitung zum durchführen aller Tests
-- python -m pytest -v
+- python -m pytest -v                                                   (gekürzt: python -m pytest -q)
 
 Anleitung zum durchführen der Tests
 - cd Vokabel-Lernplattform
 - python -m pytest datenbank/tests/python/test_database_setup.py -v     (test_database_setup)
 - python -m pytest datenbank/tests/python/test_languages.py -v          (test_languages)
+- python -m pytest datenbank/tests/python/test_terms.py -v              (test_terms)
+- python -m pytest datenbank/tests/python/test_translations.py -v       (test_translations)
+- python -m pytest datenbank/tests/python/test_terms.py -v              (test_terms)
+- python -m pytest datenbank/tests/python/test_terms.py -v              (test_terms)
+- python -m pytest datenbank/tests/python/test_terms.py -v              (test_terms)
+- python -m pytest datenbank/tests/python/test_terms.py -v              (test_terms)
+- python -m pytest datenbank/tests/python/test_terms.py -v              (test_terms)
 
 Anleitung zum durchführen einzelner Tests
 - python -m pytest -k ds01 -v                                           (statt ds01 das Kürzel des jeweiligen Tests (ds, lt, ...) eingeben und Nummer anpassen)

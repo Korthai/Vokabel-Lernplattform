@@ -4,15 +4,20 @@ import pytest
 # LT01: Überprüft, ob alle zentralen Sprachtestdaten vorhanden sind.
 def test_lt01_get_languages(db_languages):
     result = db_languages.execute(
-        "SELECT language_code, name FROM languages;"
+        """
+        SELECT id, language_code, name
+        FROM languages;
+        """
     ).fetchall()
 
     expected = {
-        ("de", "Deutsch"),
-        ("en", "Englisch"),
-        ("fr", "Französisch")
+        (1,"de", "Deutsch"),
+        (2,"en", "Englisch"),
+        (3,"fr", "Französisch")
     }
 
+    # Anzahl und Inhalt unabhängig von der Ergebnisreihenfolge prüfen.
+    assert len(result) == len(expected)
     assert set(result) == expected
 
 # LT02: Überprüft, ob doppelte Sprachcodes verhindert werden.
@@ -56,8 +61,11 @@ def test_lt04_uppercase_language_code(db_languages):
             """
         )
 
-# LT05: Überprüft, ob Sprachcodes mit äußeren Leerzeichen verhindert werden.
+# LT05: Überprüft, ob Sprachcodes mit führenden oder
+# nachgestellten Leerzeichen verhindert werden.
 def test_lt05_language_code_with_outer_spaces(db_languages):
+
+    # Führende Leerzeichen überprüfen.
     with pytest.raises(
         sqlite3.IntegrityError,
         match="CHECK constraint failed"
@@ -65,7 +73,19 @@ def test_lt05_language_code_with_outer_spaces(db_languages):
         db_languages.execute(
             """
             INSERT INTO languages (language_code, name)
-            VALUES (' fr ', 'Französisch');
+            VALUES (' fr', 'Französisch');
+            """
+        )
+
+    # Nachgestellte Leerzeichen überprüfen.
+    with pytest.raises(
+        sqlite3.IntegrityError,
+        match="CHECK constraint failed"
+    ):
+        db_languages.execute(
+            """
+            INSERT INTO languages (language_code, name)
+            VALUES ('fr ', 'Französisch');
             """
         )
 
@@ -95,8 +115,11 @@ def test_lt07_empty_language_name(db_languages):
             """
         )
 
-# LT08: Überprüft, ob Sprachnamen mit äußeren Leerzeichen verhindert werden.
+# LT08: Überprüft, ob Sprachnamen mit führenden oder
+# nachgestellten Leerzeichen verhindert werden.
 def test_lt08_language_name_with_outer_spaces(db_languages):
+
+    # Führende Leerzeichen überprüfen.
     with pytest.raises(
         sqlite3.IntegrityError,
         match="CHECK constraint failed"
@@ -104,7 +127,19 @@ def test_lt08_language_name_with_outer_spaces(db_languages):
         db_languages.execute(
             """
             INSERT INTO languages (language_code, name)
-            VALUES ('it', ' Französisch ');
+            VALUES ('it', ' Italienisch');
+            """
+        )
+
+    # Nachgestellte Leerzeichen überprüfen.
+    with pytest.raises(
+        sqlite3.IntegrityError,
+        match="CHECK constraint failed"
+    ):
+        db_languages.execute(
+            """
+            INSERT INTO languages (language_code, name)
+            VALUES ('it', 'Italienisch ');
             """
         )
 
